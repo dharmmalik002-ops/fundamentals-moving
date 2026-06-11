@@ -1,0 +1,115 @@
+# CatalystDesk configuration
+# The Anthropic API key is NOT stored here — set the ANTHROPIC_API_KEY
+# environment variable (see README).
+
+llm:
+  model: "claude-opus-4-8"
+  max_tokens: 8000
+  # If no ANTHROPIC_API_KEY is set, the pipeline falls back to a deterministic
+  # keyword/heuristic analyzer so the app still works end-to-end.
+
+scheduler:
+  # 24-hour IST clock. The daily ingest runs at this time every day.
+  daily_run_hour: 8
+  daily_run_minute: 30
+  timezone: "Asia/Kolkata"
+
+ingestion:
+  seed_days: 7              # how many days of history to ingest on first run
+  rss_max_items_per_feed: 40
+  request_timeout_seconds: 20
+
+# Materiality thresholds: order value as a % of TTM revenue
+materiality:
+  significant_pct: 10
+  major_pct: 25
+  game_changer_pct: 50
+
+# Keywords that flag a headline as a potential positive catalyst.
+# Used to pre-filter noisy sources (news RSS) before spending LLM tokens.
+catalyst_keywords:
+  - order win
+  - order worth
+  - bags order
+  - secures order
+  - wins order
+  - work order
+  - letter of intent
+  - LOI
+  - L1 bidder
+  - contract
+  - capacity expansion
+  - new plant
+  - greenfield
+  - brownfield
+  - commissioning
+  - capex
+  - USFDA
+  - EIR
+  - establishment inspection
+  - environmental clearance
+  - mining license
+  - defence license
+  - BIS certification
+  - export approval
+  - PLI scheme
+  - anti-dumping
+  - import duty
+  - budget allocation
+  - subsidy
+  - debt-free
+  - debt repayment
+  - prepaid debt
+  - rating upgrade
+  - upgraded to
+  - CRISIL
+  - ICRA
+  - CARE Ratings
+  - promoter stake
+  - buyback
+  - preferential allotment
+  - pledge release
+  - pledge revoked
+  - bulk deal
+  - block deal
+  - QIP
+  - acquisition
+  - joint venture
+  - technology tie-up
+  - demerger
+  - value unlocking
+  - asset monetization
+  - approved supplier
+  - supply agreement
+  - long-term agreement
+  - marquee client
+  - price hike
+  - margin expansion
+  - raw material
+  - record order book
+  - guidance raised
+  - beats estimates
+  - turnaround
+  - net profit up
+  - back to profit
+  - insolvency resolution
+  - NCLT
+  - new product launch
+  - export order
+  - new market
+
+rss_feeds:
+  - name: "Economic Times Markets"
+    url: "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146843.cms"
+  - name: "Business Standard Markets"
+    url: "https://www.business-standard.com/rss/markets-106.rss"
+  - name: "Livemint Markets"
+    url: "https://www.livemint.com/rss/markets"
+  - name: "Moneycontrol News"
+    url: "https://www.moneycontrol.com/rss/buzzingstocks.xml"
+
+rating_pages:
+  - name: "CRISIL Ratings"
+    url: "https://www.crisilratings.com/en/home/our-business/ratings/latest-rating-list.html"
+  - name: "ICRA Ratings"
+    url: "https://www.icra.in/Rating/RatingAnnouncements"
